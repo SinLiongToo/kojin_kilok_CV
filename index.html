@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=1.1.28">
+    <link rel="stylesheet" href="style.css?v=1.1.29">
 </head>
 <body class="dark-theme">
     <!-- Navbar -->
@@ -253,7 +253,7 @@
                                         Semiconductor Test Analytics Video Hub
                                         <span class="version-tag" style="background: rgba(64, 196, 255, 0.2); color: #40c4ff; border-color: rgba(64, 196, 255, 0.4);">MIT PE 2026</span>
                                     </h4>
-                                    <p style="margin: 2px 0 0 0; font-size: 0.82rem; color: var(--accent-tech);" data-i18n="tech_video_hub_subtitle">Two tools, one goal: find what changed, and why.</p>
+                                    <p style="margin: 2px 0 0 0; font-size: 0.82rem; color: var(--accent-tech);" data-i18n="tech_video_hub_subtitle">Three tools, one goal: find what changed, and why.</p>
                                 </div>
                             </div>
                             <a href="https://sinliongtoo.github.io/semiconductor-test-analytics-videos/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; border-radius: var(--border-radius-sm); font-weight: 600;" data-i18n-title="tech_video_portal_title">
@@ -261,7 +261,7 @@
                             </a>
                         </div>
                         <p style="margin: 0 0 14px 0; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55;" data-i18n="tech_video_hub_desc">
-                            專為半導體測試工程與客退根因分析打造的兩大分析工具實機操作影片：涵蓋 STDF 測試程式改版自動化 OLD vs NEW 驗證（8-in-1 核心比對），以及針對客退晶粒的單顆晶粒（Single-Die）跨批次 16 億點座標與 ML 空間異常分析。
+                            專為半導體測試工程、客退根因分析與晶圓製程調校打造的三大分析工具實機操作影片：涵蓋 STDF 測試程式改版自動化 OLD vs NEW 驗證（8-in-1 核心比對）、客退晶粒跨批次 16 億點座標與 ML 空間異常分析，以及 PCM/WAT 參數良率驅動因子排序與 1D/2D 製程最佳操作區間（Sweet Spot）求解。
                         </p>
                         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
                             <a href="https://sinliongtoo.github.io/semiconductor-test-analytics-videos/#sanity-checker" target="_blank" rel="noopener noreferrer" class="timeline-datasheet-link" style="padding: 6px 12px; font-size: 0.82rem;" data-i18n-title="tech_video_sanity_title">
@@ -269,6 +269,9 @@
                             </a>
                             <a href="https://sinliongtoo.github.io/semiconductor-test-analytics-videos/#ecid-outlier-analyzer" target="_blank" rel="noopener noreferrer" class="timeline-datasheet-link" style="padding: 6px 12px; font-size: 0.82rem;" data-i18n-title="tech_video_ecid_title">
                                 <i class="fa-solid fa-circle-play" style="color: var(--accent-lit);"></i> <span data-i18n="tech_video_ecid_btn">ECID Outlier Analyzer 影片導覽 (3:43)</span>
+                            </a>
+                            <a href="https://sinliongtoo.github.io/semiconductor-test-analytics-videos/#pcm-corner-analyzer" target="_blank" rel="noopener noreferrer" class="timeline-datasheet-link" style="padding: 6px 12px; font-size: 0.82rem;" data-i18n-title="tech_video_pcm_title">
+                                <i class="fa-solid fa-circle-play" style="color: var(--accent-lit);"></i> <span data-i18n="tech_video_pcm_btn">PCM Corner Analyzer 影片導覽 (3:22)</span>
                             </a>
                             <a href="https://sinliongtoo.github.io/semiconductor-test-analytics-videos/#certification" target="_blank" rel="noopener noreferrer" class="timeline-datasheet-link" style="padding: 6px 12px; font-size: 0.82rem;" data-i18n-title="tech_video_mit_title">
                                 <i class="fa-solid fa-certificate"></i> <span data-i18n="tech_video_mit_btn">MIT PE 專業認證證書 (PDF)</span>
@@ -363,6 +366,20 @@
                                 <div style="display: flex; flex-direction: column; gap: 8px;">
                                     <p style="font-weight: 500; color: var(--text-primary);">A spatial-aware ML anomaly detector targeting maverick dies and edge defects. Utilizes Polars lazy evaluation and Parquet storage for sub-second ECID querying of 1.6 billion points. Combines Univariate (3-Sigma), Bivariate Regression (6-Sigma), NNR (Nearest Neighbor Residual) with PCA and TensorFlow Autoencoders.</p>
                                     <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--border-color); padding-top: 8px;">以 Python + ML 開發的先進晶片異常檢測系統。運用 Polars 與 Parquet 於毫秒內查詢與分析數十億點晶圓座標；結合 3-Sigma、雙變量回歸與空間鄰近殘差 (NNR) 演算法，配合 PCA 與 TensorFlow 自動編碼器，捕獲潛藏的 Maverick 晶粒。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-img-container">
+                                <img src="assets/images/project7.jpg" alt="PCM Corner &amp; Sweet Spot Analyzer" class="project-img">
+                            </div>
+                            <div class="project-body">
+                                <span class="project-tag">Yield Engineering / Fab Process &amp; WAT Analytics</span>
+                                <h4>PCM Corner &amp; Sweet Spot Analyzer <a href="https://sinliongtoo.github.io/semiconductor-test-analytics-videos/#pcm-corner-analyzer" target="_blank" rel="noopener noreferrer" class="timeline-datasheet-link" style="font-size: 0.78rem; padding: 2px 8px; vertical-align: middle; margin-left: 6px;" title="觀看 PCM Corner &amp; Sweet Spot Analyzer 產品影片展示 (3:22)" data-i18n-title="tech_video_pcm_title"><i class="fa-solid fa-circle-play" style="color: var(--accent-lit);"></i> <span data-i18n="tech_video_pcm_btn">Video Demo (3:22)</span></a></h4>
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <p style="font-weight: 500; color: var(--text-primary);">A statistical yield optimization platform analyzing PCM (Process Control Monitoring) and WAT parameters across corner matrix lots. Employs Quadratic Response Surface Methodology (RSM) and multi-constraint overlays to rank non-linear key drivers and identify 1D/2D process sweet spots and safe operating windows for wafer fab target centering.</p>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--border-color); padding-top: 8px;">針對晶圓製程調校與 Corner 實驗批次開發的統計良率優化系統。透過二元二次反應曲面法（Quadratic RSM）與多約束重疊分析，排查線性相關容易忽略的鐘形非線性效應，精準排序關鍵 PCM / WAT 驅動參數，並求解 1D 與 2D 製程最佳操作區間（Sweet Spot）與安全操作窗口，協助晶圓廠達成精準 target 定位。</p>
                                 </div>
                             </div>
                         </div>
@@ -970,7 +987,7 @@
     <footer class="footer">
         <div class="container">
             <p data-i18n-html="footer_rights">&copy; 2026 Masa Hsin-Lung Tu (杜信龍). All Rights Reserved. </p>
-            <p class="footer-sub" data-i18n-html="footer_sub">跨越晶片與文字的邊界，持續奔跑。 | 最後更新時間：2026-11-27 14:45 | Designed with <i class="fa-solid fa-heart text-gradient"></i></p>
+            <p class="footer-sub" data-i18n-html="footer_sub">跨越晶片與文字的邊界，持續奔跑。 | 最後更新時間：2026-11-29 08:45 | Designed with <i class="fa-solid fa-heart text-gradient"></i></p>
         </div>
     </footer>
 
@@ -1009,6 +1026,6 @@
     </div>
 
     <!-- Script file -->
-    <script src="script.js?v=1.1.28"></script>
+    <script src="script.js?v=1.1.29"></script>
 </body>
 </html>

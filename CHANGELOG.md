@@ -4,6 +4,21 @@
 
 ---
 
+## [v1.1.29] - 2026-11-29
+
+### 新增與優化功能
+- **Semiconductor Test Analytics 影片展示擴充 (Video 3 Integration - PCM Corner & Sweet Spot Analyzer)**：
+  - 在 `#tech` 科技專案區的 **Semiconductor Test Analytics Video Hub** 精選展示橫幅中，同步更新為三大工具架構：「三大分析工具，同一個核心目標：找出變更了什麼、以及為什麼 (Three tools, one goal: find what changed, and why)」。
+  - 新增 **PCM Corner & Sweet Spot Analyzer** 專案卡片，收錄高畫質實機展示圖（`project7.jpg`，1280x720），呈現二元二次反應曲面法（Quadratic RSM）、多約束重疊分析、1D/2D 製程最佳操作區間（Sweet Spot）與安全操作窗口求解。
+  - 卡片標題與橫幅皆新增「🎬 Video Demo (3:22)」直達按鈕，無縫鏈結至專屬展示頁面 `#pcm-corner-analyzer`。
+- **全站雙語 (i18n) 辭典與最後更新時間同步 (Bilingual i18n & Cache Bump)**：
+  - 更新 `I18N_DICT` 中英文版本之 Video Hub 橫幅副標題、說明文案、PCM 影片直達按鈕與標題提示。
+  - 提升資產快取版本至 `v1.1.29`（`style.css?v=1.1.29`、`script.js?v=1.1.29`）。
+  - 更新全站導航欄與頁尾之最後更新時間為 `2026-11-29 08:45`。
+- **三大發行版本雙向同步與 Base64 資產完整性防護 (Multi-Representation Sync & Asset Integrity)**：
+  - 嚴格同步三大端：動態模組化 `index.html`（含 `script.js`）、單檔案自包含版 `resume_Masa_standalone.html` 與列印/典藏版 `resume_Masa_Hsin_Lung_Tu.html`。
+  - `resume_Masa_standalone.html`（25 處 Base64 資產）與 `resume_Masa_Hsin_Lung_Tu.html`（23 處 Base64 資產）完整性校驗 100% 通過，原有資產無損無溢漏。
+
 ## [v1.1.28] - 2026-11-27
 
 ### 新增與優化功能
