@@ -17,9 +17,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=1.1.29">
+    <link rel="stylesheet" href="style.css?v=1.1.30">
 </head>
-<body class="dark-theme">
+<body class="dark-theme lit-disabled">
     <!-- Navbar -->
     <header class="navbar">
         <div class="nav-container">
@@ -30,7 +30,7 @@
             <nav class="nav-menu" id="navMenu">
                 <a href="#about" class="nav-link active" data-i18n="nav_about">關於我</a>
                 <a href="#tech" class="nav-link" data-tab="tech" data-i18n="nav_tech">半導體與科技</a>
-                <a href="#lit" class="nav-link" data-tab="lit" data-i18n="nav_lit">台語文學創作</a>
+                <a href="#lit" class="nav-link lit-only" data-tab="lit" data-i18n="nav_lit">台語文學創作</a>
                 <a href="#running" class="nav-link" data-tab="running" data-i18n="nav_running">極限超馬越野與登山</a>
                 <a href="#contact" class="nav-link" data-i18n="nav_contact">聯絡資訊</a>
             </nav>
@@ -64,7 +64,7 @@
                 <div class="hero-content">
                     <div class="badge-row">
                         <span class="hero-badge tech-badge"><i class="fa-solid fa-microchip"></i> RF & NPI Specialist</span>
-                        <span class="hero-badge lit-badge"><i class="fa-solid fa-pen-nib"></i> Award-Winning Poet</span>
+                        <span class="hero-badge lit-badge lit-only"><i class="fa-solid fa-pen-nib"></i> Award-Winning Poet</span>
                         <span class="hero-badge run-badge"><i class="fa-solid fa-person-running"></i> Ultra Runner</span>
                     </div>
                     
@@ -108,7 +108,7 @@
                                         <span>#SixSigma</span>
                                         <span>#Lean</span>
                                         <span>#BlackBelt</span>
-                                        <span>#台語小說家</span>
+                                        <span class="lit-only">#台語小說家</span>
                                         <span>#100K超馬</span>
                                     </div>
                                     <div class="card-badge-btn front-badge-btn" id="frontBadgesBtn" title="點擊翻轉並放大檢視歷年工作識別證">
@@ -137,7 +137,7 @@
                                             <span class="mini-stat-num">25+</span>
                                             <span class="mini-stat-label" data-i18n="card_stat_patents">專利發明 (件)</span>
                                         </div>
-                                        <div class="mini-stat-item">
+                                        <div class="mini-stat-item lit-only">
                                             <span class="mini-stat-num">9</span>
                                             <span class="mini-stat-label" data-i18n="card_stat_books">出版著作 (本)</span>
                                         </div>
@@ -147,7 +147,7 @@
                                         </div>
                                     </div>
                                     <div class="special-achievements">
-                                        <div class="achievement-pill" data-i18n-html="card_achieve_lit">
+                                        <div class="achievement-pill lit-only" data-i18n-html="card_achieve_lit">
                                             <i class="fa-solid fa-award"></i> 金典獎台語創作首獎
                                         </div>
                                         <div class="achievement-pill" data-i18n-html="card_achieve_blood">
@@ -190,7 +190,7 @@
                         <i class="fa-solid fa-microchip"></i>
                         <span data-i18n="tab_tech">半導體與科技</span>
                     </button>
-                    <button class="tab-btn" data-tab="lit">
+                    <button class="tab-btn lit-only" data-tab="lit">
                         <i class="fa-solid fa-pen-nib"></i>
                         <span data-i18n="tab_lit">台語文學創作</span>
                     </button>
@@ -592,7 +592,7 @@
             </div>
 
             <!-- LITERATURE TAB -->
-            <div class="tab-content" id="lit">
+            <div class="tab-content lit-only" id="lit">
                 <div class="section-header">
                     <h2 data-i18n="lit_header_title">台語文學與母語創作</h2>
                     <p data-i18n="lit_header_desc">筆名「澹露水/凍露水」、「pháiⁿ-gín-á Oan-lí-siā」，長年耕耘台語現代詩、散文與小說，致力推廣母語書寫與閱讀，深信「說寫母語是人生最大的投資」。</p>
@@ -965,7 +965,7 @@
                     <p data-i18n="contact_other_intro">聆聽演講或是影片記錄：</p>
                     
                     <div class="social-links-grid">
-                        <a href="https://www.youtube.com/@taibunexpo" target="_blank" class="social-btn yt-btn">
+                        <a href="https://www.youtube.com/@taibunexpo" target="_blank" class="social-btn yt-btn lit-only">
                             <i class="fa-brands fa-youtube"></i> 台文博覽會 YouTube
                         </a>
                         <a href="https://www.youtube.com/@sin-liongmasato8910" target="_blank" class="social-btn yt-btn">
@@ -1026,6 +1026,6 @@
     </div>
 
     <!-- Script file -->
-    <script src="script.js?v=1.1.29"></script>
+    <script src="script.js?v=1.1.30"></script>
 </body>
 </html>

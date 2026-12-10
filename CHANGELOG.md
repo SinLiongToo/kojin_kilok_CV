@@ -4,6 +4,16 @@
 
 ---
 
+## [v1.1.30] - 2026-12-10
+
+### 新增與優化功能
+- **台語文學頁面可逆式開關（GitHub Pages 專屬，`ENABLE_LITERATURE` Feature Flag）**：
+  - 於 `script.js` 頂部新增 `const ENABLE_LITERATURE = false;` 功能開關，於 GitHub Pages 版（`index.html`、`style.css`、`script.js`）完整隱藏台語文學分頁（`#lit`）及全站文學相關提及（導覽列連結、Hero 徽章與自介段落、名片標籤與 9 本著作統計／金典獎成就徽章、聯絡區文學文案、台文博覽會連結與頁尾標語）。
+  - 保留所有文學資料庫與 HTML 結構不刪除，並於 `I18N_DICT` 同步建立中英文 `*_no_lit` 變體；直接造訪 `#lit` 時自動導回 `#tech`。
+  - 於 `style.css` 新增 `body.lit-disabled` 樣式規則，隱藏 `.lit-only` 區塊並自動調整主分頁為 2 欄（`1fr 1fr`）及名片背面數據為 3 欄（`repeat(3, 1fr)`）。
+  - 提升資產快取版本至 `v1.1.30`（`style.css?v=1.1.30`、`script.js?v=1.1.30`）。
+  - **版本範圍說明**：依需求僅套用於 GitHub Pages 線上版（`index.html` / `style.css` / `script.js`），單檔案版 `resume_Masa_standalone.html` 與典藏版 `resume_Masa_Hsin_Lung_Tu.html` 維持原貌未更動；未來僅需將 `ENABLE_LITERATURE` 改回 `true` 即可一鍵恢復完整台語文學內容。
+
 ## [v1.1.29] - 2026-11-29
 
 ### 新增與優化功能

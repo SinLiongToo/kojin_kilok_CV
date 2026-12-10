@@ -2963,3 +2963,25 @@ body.light-theme .tech-video-banner:hover {
     border-color: rgba(37, 99, 235, 0.5) !important;
     box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12) !important;
 }
+
+/* --------------------------------------------------------------------------
+   Reversible Taiwanese Literature Feature Toggle (ENABLE_LITERATURE = false)
+   -------------------------------------------------------------------------- */
+body.lit-disabled .lit-only {
+    display: none !important;
+}
+
+body.lit-disabled .tabs-nav {
+    grid-template-columns: 1fr 1fr;
+}
+
+body.lit-disabled .stats-mini-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+@media (max-width: 480px) {
+    body.lit-disabled .tabs-nav {
+        grid-template-columns: 1fr;
+    }
+}

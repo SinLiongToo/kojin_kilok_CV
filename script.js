@@ -2,6 +2,10 @@
    Masa Hsin-Lung Tu Portfolio Interactive JavaScript Engine
    ========================================================================== */
 
+// --- Feature Flags ---
+// Set to true to re-enable the Taiwanese Literature tab and all literature mentions
+const ENABLE_LITERATURE = false;
+
 // --- Database Definitions ---
 const RACES_DATABASE = [
   {
@@ -1526,6 +1530,7 @@ const I18N_DICT = {
     "hero_title": "探索極限的<br><span class=\"text-gradient\">跨界鏈結者</span>",
     "hero_subtitle": "Masa Hsin-Lung Tu 杜信龍",
     "hero_desc": "在<strong>半導體</strong>的微米世界裡，我是擁有 20 餘年經驗的射頻工程與 NPI 專家，用數據與六標準差追尋完美的晶片良率；<br>在<strong>台語文學</strong>的瀚海星空中，我是獲臺灣文學金典獎首獎的作家，用母語的字句雕琢土地的溫度與歷史；<br>在<strong>極限越野與超馬</strong>的泥濘山路中，我是用雙腳完成了 87 場賽事的行者，在無盡的呼吸與心跳中體會生命的純粹。",
+    "hero_desc_no_lit": "在<strong>半導體</strong>的微米世界裡，我是擁有 20 餘年經驗的射頻工程與 NPI 專家，用數據與六標準差追尋完美的晶片良率；<br>在<strong>極限越野與超馬</strong>的泥濘山路中，我是用雙腳完成了 87 場賽事的行者，在無盡的呼吸與心跳中體會生命的純粹。",
     "hero_btn_contact": "與我聯絡 <i class=\"fa-solid fa-arrow-right\"></i>",
     "hero_btn_experience": "瀏覽專業經歷",
 
@@ -1605,6 +1610,7 @@ const I18N_DICT = {
     // Contact Section
     "contact_title": "與我鏈結 (聯絡資訊)",
     "contact_intro": "不論您是半導體工程師、資料科學家、台語文學同好、馬拉松跑者，或是對我出版的著作感興趣，都非常歡迎與我聯繫，共同探討跨界合作的無限可能。",
+    "contact_intro_no_lit": "不論您是半導體工程師、資料科學家或馬拉松跑者，都非常歡迎與我聯繫，共同探討跨界合作的無限可能。",
     "contact_email": "電子信箱",
     "contact_phone": "聯絡電話",
     "contact_location": "主要活動地點",
@@ -1615,6 +1621,7 @@ const I18N_DICT = {
     // Footer
     "footer_rights": "&copy; 2026 Masa Hsin-Lung Tu (杜信龍). All Rights Reserved. ",
     "footer_sub": "跨越晶片與文字的邊界，持續奔跑。 | 最後更新時間：2026-11-29 08:45 | Designed with <i class=\"fa-solid fa-heart text-gradient\"></i>",
+    "footer_sub_no_lit": "跨越晶片與山林的邊界，持續奔跑。 | 最後更新時間：2026-11-29 08:45 | Designed with <i class=\"fa-solid fa-heart text-gradient\"></i>",
 
     // Modal
     "modal_badges_title": "<i class=\"fa-solid fa-id-badge text-gradient\"></i> 歷年工作識別證 (Career Badges)",
@@ -1655,6 +1662,7 @@ const I18N_DICT = {
     "hero_title": "Exploring Limits<br><span class=\"text-gradient\">Cross-Domain Boundary Crosser</span>",
     "hero_subtitle": "Masa Hsin-Lung Tu",
     "hero_desc": "In the micro-world of <strong>semiconductors</strong>, I am an RF and NPI specialist with 20+ years of experience, pursuing chip yield perfection through data and Six Sigma;<br>In the boundless cosmos of <strong>Taiwanese literature</strong>, I am a Taiwan Literature Award-winning author, sculpting the history and warmth of our land through mother-tongue prose;<br>On the muddy trails of <strong>extreme ultra-marathons</strong>, I am an endurance athlete having completed 87 races, embracing life's purity with every breath and heartbeat.",
+    "hero_desc_no_lit": "In the micro-world of <strong>semiconductors</strong>, I am an RF and NPI specialist with 20+ years of experience, pursuing chip yield perfection through data and Six Sigma;<br>On the muddy trails of <strong>extreme ultra-marathons</strong>, I am an endurance athlete having completed 87 races, embracing life's purity with every breath and heartbeat.",
     "hero_btn_contact": "Get in Touch <i class=\"fa-solid fa-arrow-right\"></i>",
     "hero_btn_experience": "Explore Experience",
 
@@ -1734,6 +1742,7 @@ const I18N_DICT = {
     // Contact Section
     "contact_title": "Get In Touch (Contact Information)",
     "contact_intro": "Whether you are a semiconductor engineer, data scientist, fellow Taiwanese literature enthusiast, marathon runner, or interested in my published works, feel free to reach out to explore cross-domain collaborations.",
+    "contact_intro_no_lit": "Whether you are a semiconductor engineer, data scientist, or marathon runner, feel free to reach out to explore cross-domain collaborations.",
     "contact_email": "Email",
     "contact_phone": "Phone",
     "contact_location": "Primary Location",
@@ -1744,6 +1753,7 @@ const I18N_DICT = {
     // Footer
     "footer_rights": "&copy; 2026 Masa Hsin-Lung Tu. All Rights Reserved. ",
     "footer_sub": "Bridging chips and words, continuously running. | Last Updated: 2026-11-29 08:45 | Designed with <i class=\"fa-solid fa-heart text-gradient\"></i>",
+    "footer_sub_no_lit": "Bridging chips and trails, continuously running. | Last Updated: 2026-11-29 08:45 | Designed with <i class=\"fa-solid fa-heart text-gradient\"></i>",
 
     // Modal
     "modal_badges_title": "<i class=\"fa-solid fa-id-badge text-gradient\"></i> Career Badges Archive",
@@ -1781,19 +1791,27 @@ function setLanguage(lang) {
     localStorage.setItem("masa_cv_lang", lang);
     document.documentElement.lang = lang === "en" ? "en" : "zh-TW";
     
+    const resolveI18n = (key) => {
+        if (!I18N_DICT[lang]) return undefined;
+        if (!ENABLE_LITERATURE && I18N_DICT[lang][`${key}_no_lit`] !== undefined) {
+            return I18N_DICT[lang][`${key}_no_lit`];
+        }
+        return I18N_DICT[lang][key];
+    };
+
     // Update elements with data-i18n
     document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (I18N_DICT[lang] && I18N_DICT[lang][key] !== undefined) {
-            el.textContent = I18N_DICT[lang][key];
+        const val = resolveI18n(el.getAttribute("data-i18n"));
+        if (val !== undefined) {
+            el.textContent = val;
         }
     });
 
     // Update elements with data-i18n-html
     document.querySelectorAll("[data-i18n-html]").forEach(el => {
-        const key = el.getAttribute("data-i18n-html");
-        if (I18N_DICT[lang] && I18N_DICT[lang][key] !== undefined) {
-            el.innerHTML = I18N_DICT[lang][key];
+        const val = resolveI18n(el.getAttribute("data-i18n-html"));
+        if (val !== undefined) {
+            el.innerHTML = val;
         }
     });
 
@@ -1821,8 +1839,8 @@ function setLanguage(lang) {
 
     // Refresh dynamic components
     if (typeof renderBadges === "function") renderBadges();
-    if (typeof renderLectures === "function") renderLectures();
-    if (typeof renderBooks === "function") renderBooks();
+    if (ENABLE_LITERATURE && typeof renderLectures === "function") renderLectures();
+    if (ENABLE_LITERATURE && typeof renderBooks === "function") renderBooks();
     if (typeof renderRaceTable === "function") renderRaceTable();
     if (typeof renderRacePagination === "function") renderRacePagination();
 }
@@ -1847,6 +1865,7 @@ let filteredRaces = [...RACES_DATABASE];
 
 // --- Initialization ---
 document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.toggle("lit-disabled", !ENABLE_LITERATURE);
     initTheme();
     initLanguage();
     initTabNavigation();
@@ -1858,10 +1877,12 @@ document.addEventListener("DOMContentLoaded", () => {
     initPatentFilters();
     
     // Literature components
-    renderBooks();
-    renderAwards();
-    renderLectures();
-    renderVideos();
+    if (ENABLE_LITERATURE) {
+        renderBooks();
+        renderAwards();
+        renderLectures();
+        renderVideos();
+    }
     
     // Running components
     initRaceLedger();
@@ -1928,6 +1949,9 @@ function initTabNavigation() {
     const mainNavLinks = document.querySelectorAll(".nav-link");
     
     function switchTab(tabId) {
+        if (!ENABLE_LITERATURE && tabId === "lit") {
+            tabId = "tech";
+        }
         // Deactivate all
         tabButtons.forEach(btn => btn.classList.remove("active"));
         tabContents.forEach(content => content.classList.remove("active"));
@@ -1948,6 +1972,18 @@ function initTabNavigation() {
             targetNavLink.classList.add("active");
         }
     }
+
+    // Guard direct #lit hash navigation when literature is disabled
+    function handleHashGuard() {
+        if (!ENABLE_LITERATURE && window.location.hash === "#lit") {
+            switchTab("tech");
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, "", "#tech");
+            }
+        }
+    }
+    handleHashGuard();
+    window.addEventListener("hashchange", handleHashGuard);
     
     // Main Tab buttons click handlers
     tabButtons.forEach(btn => {

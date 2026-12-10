@@ -10,7 +10,7 @@
 
 - **三大領域跨界整合**：
   - 🔬 **半導體與科技 (Tech)**：20+ 年產業資歷、25+ 件跨國發明專利、車用 5G 雷達、6 篇 IEEE/Wiley 代表性學術論文與碩士論文、六標準差黑帶與自研工程 WebApps，以及最新 [Semiconductor Test Analytics Video Hub](https://sinliongtoo.github.io/semiconductor-test-analytics-videos/) 影片展示與 MIT Professional Education 專業認證。
-  - 📚 **台語文學創作 (Literature)**：9 本已出版著作、金典獎創作首獎、打狗文學獎等歷屆獎項、18 場講座歷程與影音講堂。
+  - 📚 **台語文學創作 (Literature)**：9 本已出版著作、金典獎創作首獎、打狗文學獎等歷屆獎項、18 場講座歷程與影音講堂。（*GitHub Pages 線上版目前已透過 `script.js` 內的 `ENABLE_LITERATURE = false` 功能開關暫時隱藏，可隨時一鍵切回 `true` 恢復；離線單檔版與典藏版維持完整顯示。*）
   - 🏃 **極限超馬與越野 (Ultra Running)**：87 場全馬與超馬紀錄（含 100K 超馬）、台灣百岳地圖、100 筆真實 GPX 跑步足跡互動地圖。
 - **極致前端體驗**：
   - 🌐 **中英文雙語流暢切換 (Bilingual i18n System)**：全站支援繁體中文（繁中）與英文（English）一鍵無縫切換，包含頂部導航、Hero 區塊、個人名片、分頁標籤、跑者紀錄與彈窗介面，具備 `localStorage` 記憶與 RWD 適配。
