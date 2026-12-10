@@ -1903,7 +1903,8 @@ function initTheme() {
     
     // Check local storage or system preference
     const savedTheme = localStorage.getItem("theme") || "dark";
-    document.body.className = savedTheme + "-theme";
+    document.body.classList.remove("dark-theme", "light-theme");
+    document.body.classList.add(savedTheme + "-theme");
     
     const sendThemeToIframe = (theme) => {
         const mapIframes = document.querySelectorAll('.map-iframe-container iframe');
@@ -1917,11 +1918,13 @@ function initTheme() {
     themeToggleBtn.addEventListener("click", () => {
         let currentTheme;
         if (document.body.classList.contains("dark-theme")) {
-            document.body.className = "light-theme";
+            document.body.classList.remove("dark-theme");
+            document.body.classList.add("light-theme");
             localStorage.setItem("theme", "light");
             currentTheme = "light";
         } else {
-            document.body.className = "dark-theme";
+            document.body.classList.remove("light-theme");
+            document.body.classList.add("dark-theme");
             localStorage.setItem("theme", "dark");
             currentTheme = "dark";
         }
