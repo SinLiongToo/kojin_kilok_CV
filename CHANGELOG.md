@@ -4,6 +4,23 @@
 
 ---
 
+## [v1.1.32] - 2026-12-20
+
+### 新增與優化功能
+- **第 88 場馬拉松完賽紀錄登錄 (88th Marathon Milestone - 2026 南鯤鯓馬拉松)**：
+  - 成功完成第 88 場賽事：**2026 南鯤鯓馬拉松**（2026/12/20，全馬組，完賽時間 `05:00:36`）。
+  - 全站同步更新馬拉松完賽總數至 **88 場**，並於 `RACES_DATABASE` 與 `5. marathon.txt` 新增第 88 筆完賽紀錄。
+- **全新 GPX 跑步軌跡資料集擴充 (GPX Running Track trk_101 Integration - 101 Tracks)**：
+  - 自 `GARMIN_CONNET_TRACK/marathon_gpx/2026-12-20_北門區_跑步.gpx` 提取並解析高精度 GPS 軌跡（18,025 點）。
+  - 經 RDP 幾何平滑抽樣優化（212 點，總里程 43.14 km，累計爬升 249 m），新增軌跡代號 `trk_101`（`2026-12-20 南鯤鯓馬拉松 北門區`）。
+  - 同步更新 `running_tracks_data.json` 與 `running_tracks_data.js`，預載軌跡總數達 **101 筆真實足跡**。
+- **全站雙語 (i18n) 辭典與最後更新時間同步 (Bilingual i18n & Cache Bump)**：
+  - 更新 `I18N_DICT` 中英文版本之 Hero 簡介（含 `hero_desc_no_lit`）、Running 標題引言、賽事清單總表標題與頁尾時間戳。
+  - 提升資產快取版本至 `v1.1.32`（`script.js?v=1.1.32`），更新全站導航欄與頁尾之最後更新時間為 `2026-12-20 19:02`。
+- **三大發行版本雙向同步與 Base64 資產完整性防護 (Multi-Representation Sync & Asset Integrity)**：
+  - 嚴格同步三大端：動態模組化 `index.html`（含 `script.js`）、單檔案自包含版 `resume_Masa_standalone.html` 與列印/典藏版 `resume_Masa_Hsin_Lung_Tu.html`。
+  - `resume_Masa_standalone.html`（25 處 Base64 資產）與 `resume_Masa_Hsin_Lung_Tu.html`（23 處 Base64 資產）完整性校驗 100% 通過，原有資產無損無溢漏。
+
 ## [v1.1.30] - 2026-12-10
 
 ### 新增與優化功能
